@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.SubmissionMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.Submission">
+        <id property="submissionId" column="submission_id"/>
+        <result property="assignmentId" column="assignment_id"/>
+        <result property="studentId" column="student_id"/>
+        <result property="content" column="content"/>
+        <result property="attachmentUrl" column="attachment_url"/>
+        <result property="submittedAt" column="submitted_at"/>
+        <result property="grade" column="grade"/>
+        <result property="feedback" column="feedback"/>
+    </resultMap>
+
+
+    <!-- 通用更新方法，只更新不为null的字段 -->
+    <update id="gradeSubmission" parameterType="com.db.pojo.Submission">
+        UPDATE submissions
+        <set>
+            <if test="grade != null">
+                grade = #{grade},
+            </if>
+            <if test="feedback != null">
+                feedback = #{feedback},
+            </if>
+        </set>
+        WHERE submission_id=#{submissionId}
+    </update>
+
+
+
+</mapper>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.db.mapper.BackupMapper">
+    <!-- 结果集映射 -->
+    <resultMap id="BaseResultMap" type="com.db.pojo.main.SystemMysqlBackups">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="mysql_ip" property="mysqlIp" jdbcType="VARCHAR"/>
+        <result column="mysql_port" property="mysqlPort" jdbcType="VARCHAR"/>
+        <result column="database_name" property="databaseName" jdbcType="VARCHAR"/>
+        <result column="backups_path" property="backupsPath" jdbcType="VARCHAR"/>
+        <result column="backups_name" property="backupsName" jdbcType="VARCHAR"/>
+        <result column="mysql_cmd" property="mysqlCmd" jdbcType="VARCHAR"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="status" property="status" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <!-- 插入备份记录 -->
+    <insert id="insert" parameterType="com.db.pojo.main.SystemMysqlBackups">
+        INSERT INTO mysql_backups (
+            mysql_ip,
+            mysql_port,
+            database_name,
+            backups_path,
+            backups_name,
+            mysql_cmd,
+            create_time,
+            status
+        ) VALUES (
+                     #{mysqlIp,jdbcType=VARCHAR},
+                     #{mysqlPort,jdbcType=VARCHAR},
+                     #{databaseName,jdbcType=VARCHAR},
+                     #{backupsPath,jdbcType=VARCHAR},
+                     #{backupsName,jdbcType=VARCHAR},
+                     #{mysqlCmd,jdbcType=VARCHAR},
+                     #{createTime,jdbcType=TIMESTAMP},
+                     #{status,jdbcType=INTEGER}
+                 )
+    </insert>
+
+    <!-- 查询所有正常备份 -->
+    <select id="selectAllNormalBackups" resultMap="BaseResultMap">
+        SELECT
+            id,
+            mysql_ip,
+            mysql_port,
+            database_name,
+            backups_path,
+            backups_name,
+            mysql_cmd,
+            create_time,
+            status
+        FROM mysql_backups
+        WHERE status = 1
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 按ID查询正常备份 -->
+    <select id="selectNormalBackupById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT
+            id,
+            mysql_ip,
+            mysql_port,
+            database_name,
+            backups_path,
+            backups_name,
+            mysql_cmd,
+            create_time,
+            status
+        FROM mysql_backups
+        WHERE id = #{id,jdbcType=BIGINT} AND status = 1
+    </select>
+</mapper>

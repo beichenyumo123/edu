@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.management.ChapterManagementMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.Chapter">
+        <id property="chapterId" column="chapter_id"/>
+        <result property="courseId" column="course_id"/>
+        <result property="chapterTitle" column="chapter_title"/>
+        <result property="chapterOrder" column="chapter_order"/>
+    </resultMap>
+
+
+    <!-- 通用更新方法，只更新不为null的字段 -->
+    <update id="updateChapter" parameterType="com.db.pojo.Chapter">
+        UPDATE chapters
+        <set>
+            <if test="courseId != null">
+                course_id = #{courseId},
+            </if>
+            <if test="chapterTitle != null">
+                chapter_title = #{chapterTitle},
+            </if>
+            <if test="chapterOrder != null">
+                chapter_order = #{chapterOrder},
+            </if>
+        </set>
+        WHERE chapter_id = #{chapterId}
+    </update>
+
+</mapper>

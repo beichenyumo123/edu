@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.UserMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.User">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="passwordHash" column="password_hash"/>
+        <result property="email" column="email"/>
+        <result property="role" column="role"/>
+        <result property="realName" column="real_name"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+
+<!--     通用更新方法，只更新不为null的字段 -->
+    <update id="updateUser" parameterType="com.db.pojo.User">
+        UPDATE users
+        <set>
+            <if test="username != null">
+                username = #{username},
+            </if>
+            <if test="email != null">
+                email = #{email},
+            </if>
+            <if test="realName != null">
+                real_name = #{realName},
+            </if>
+            <if test="passwordHash!=null">
+                password_hash=#{passwordHash},
+            </if>
+        </set>
+        WHERE user_id = #{userId}
+    </update>
+
+</mapper>

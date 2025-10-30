@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.management.SubjectManagementMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.Subject">
+        <id property="subjectId" column="subject_id"/>
+        <result property="subjectName" column="subject_name"/>
+    </resultMap>
+
+
+    <update id="updateSubject" parameterType="com.db.pojo.Subject">
+        UPDATE subjects
+        <set>
+            <if test="subjectName != null">
+                subject_name = #{subjectName},
+            </if>
+
+        </set>
+        WHERE subject_id = #{subjectId}
+    </update>
+
+
+    <select id="findById" resultMap="userResultMap">
+        select *
+        from subjects
+        where subject_id = #{subjectId};
+    </select>
+
+</mapper>

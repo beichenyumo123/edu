@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.management.AssignmentManagementMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.Assignment">
+        <id property="assignmentId" column="assignment_id"/>
+        <result property="courseId" column="course_id"/>
+        <result property="title" column="title"/>
+        <result property="description" column="description"/>
+        <result property="deadline" column="deadline"/>
+        <result property="attachmentUrl" column="attachment_url"/>
+        <result property="createdAt" column="created_at"/>
+    </resultMap>
+
+
+    <!-- 通用更新方法，只更新不为null的字段 -->
+    <update id="updateAssignment" parameterType="com.db.pojo.Assignment">
+        UPDATE assignments
+        <set>
+            <if test="courseId != null">
+                course_id = #{courseId},
+            </if>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="description != null">
+                description=#{description},
+            </if>
+            <if test="deadline != null">
+                deadline = #{deadline},
+            </if>
+            <if test="attachmentUrl !=null">
+                attachment_url = #{attachmentUrl},
+            </if>
+
+        </set>
+        WHERE assignment_id = #{assignmentId}
+    </update>
+
+</mapper>

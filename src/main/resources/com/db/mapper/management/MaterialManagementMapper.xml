@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<mapper namespace="com.db.mapper.management.MaterialManagementMapper">
+    <resultMap id="userResultMap" type="com.db.pojo.Material">
+        <id property="materialId" column="material_id"/>
+        <result property="chapterId" column="chapter_id"/>
+        <result property="materialType" column="material_type"/>
+        <result property="title" column="title"/>
+        <result property="url" column="url"/>
+    </resultMap>
+
+
+    <!-- 通用更新方法，只更新不为null的字段 -->
+    <update id="updateMaterial" parameterType="com.db.pojo.Material">
+        UPDATE materials
+        <set>
+            <if test="chapterId != null">
+                chapter_id = #{chapterId},
+            </if>
+            <if test="materialType != null">
+                material_type=#{materialType},
+            </if>
+            <if test="title != null">
+                title = #{title},
+            </if>
+            <if test="url != null">
+                url = #{url},
+            </if>
+        </set>
+        WHERE material_id = #{materialId}
+    </update>
+
+</mapper>
